@@ -1,3 +1,5 @@
+![TXON_task-04 — Weather Info Viewer Banner](./assets/banner.jpg)
+
 # TXON_task-04 — Weather Info Viewer
 
 Full-Stack Weather Search Web Application built for the **TXON Full Stack Development Internship (Level-01, Task 04: Public API Weather Search & Express App)**.
@@ -14,7 +16,10 @@ Designed with a **Swiss Minimalist / Editorial** aesthetic (`Space Grotesk` + `D
 
 ```text
 TXON_task-04/
+├── assets/
+│   └── banner.jpg      # README showcase banner
 ├── public/
+│   ├── favicon.jpg     # App favicon
 │   ├── index.html      # Semantic HTML5 Swiss Editorial structure
 │   ├── style.css       # Swiss Minimalist design system & responsive grid
 │   └── app.js          # Fetch API client, state handling & SVG icon mapper
