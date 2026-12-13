@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="TXON Full Stack Development Internship Task 04 — Swiss Minimalist Editorial Weather Search Web Application powered by Express.js and OpenWeatherMap."
+  />
+  <title>TXON // TASK 04: Weather Info Viewer</title>
+
+  <!-- Google Fonts: Space Grotesk (Display / Headers / Numerals) & DM Sans (Body / Tabular) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- ===================================================================
+         TOP EDITORIAL HEADER / NAVBAR
+         =================================================================== -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <span class="brand-title">TXON // TASK 04: WEATHER INFO VIEWER</span>
+        </div>
+
+        <div class="header-meta">
+          <a
+            href="https://github.com/topics/txon"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="repo-badge"
+            title="Repository Naming Convention: TXON_task-04"
+          >
+            <svg
+              class="repo-icon"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              aria-hidden="true"
+            >
+              <path d="M5 2.5h6a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 12V4A1.5 1.5 0 0 1 5 2.5Z" />
+              <path d="M6 6h4M6 8.5h4M6 11h2.5" />
+            </svg>
+            <span>TXON_task-04</span>
+          </a>
+
+          <div class="status-pill" id="api-status-pill" aria-live="polite">
+            <span class="status-dot" id="api-status-dot" aria-hidden="true"></span>
+            <span class="status-text" id="api-status-text">API: Connected</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         MAIN CONTENT CONTAINER
+         =================================================================== -->
+    <main class="main-container">
+      <!-- Editorial Intro Strip -->
+      <section class="intro-strip" aria-label="Application Overview">
+        <div class="intro-kicker">METEOROLOGICAL INDEX // CURRENT CONDITIONS</div>
+        <h1 class="intro-heading">Global City Weather Search</h1>
+      </section>
+
+      <!-- Search Form Container -->
+      <section class="search-section" aria-label="Search Weather by City">
+        <form id="weather-form" class="search-form" novalidate>
+          <label for="city-input" class="sr-only">City name</label>
+          <div class="search-input-wrap">
+            <input
+              type="text"
+              id="city-input"
+              name="city"
+              class="search-input"
+              placeholder="Enter city name (e.g., London, Tokyo, Karachi)..."
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <button type="submit" id="search-btn" class="search-button">
+            <span>GET WEATHER &rarr;</span>
+          </button>
+        </form>
+
+        <!-- Quick-Select Editorial City Links -->
+        <div class="quick-cities" aria-label="Quick city examples">
+          <span class="quick-label">QUICK QUERY:</span>
+          <button type="button" class="quick-chip" data-city="London">LONDON</button>
+          <button type="button" class="quick-chip" data-city="Tokyo">TOKYO</button>
+          <button type="button" class="quick-chip" data-city="Karachi">KARACHI</button>
+          <button type="button" class="quick-chip" data-city="New York">NEW YORK</button>
+        </div>
+      </section>
+
+      <!-- Loading State Banner -->
+      <section
+        id="loading-indicator"
+        class="state-banner loading-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="loading-bar" aria-hidden="true"></div>
+        <div class="state-content">
+          <span class="state-code">STATUS // 102</span>
+          <p class="state-message">QUERYING OPENWEATHERMAP PROXY&hellip;</p>
+        </div>
+      </section>
+
+      <!-- Error State Box (Stark Editorial Alert) -->
+      <section
+        id="error-box"
+        class="state-banner error-box"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      >
+        <div class="error-header">
+          <span class="error-badge">ERROR</span>
+          <span class="error-code" id="error-code">HTTP 404</span>
+        </div>
+        <p class="error-message" id="error-message">
+          CITY NOT FOUND: Please check the spelling and try again.
+        </p>
+      </section>
+
+      <!-- Main Weather Display Card (Hidden on initial load, shown after search) -->
+      <section
+        id="weather-display"
+        class="weather-card"
+        aria-live="polite"
+        aria-label="Current Weather Results"
+        hidden
+      >
+        <!-- Top Row: City & Country Tag + Observation Timestamp -->
+        <div class="weather-card-header">
+          <div class="location-block">
+            <span class="meta-label">OBSERVATION STATION</span>
+            <div class="location-row">
+              <h2 class="city-name" id="weather-city">TOKYO</h2>
+              <span class="country-tag" id="weather-country">JP</span>
+            </div>
+          </div>
+          <div class="timestamp-block">
+            <span class="meta-label">UPDATED</span>
+            <span class="timestamp-value" id="weather-updated">--:-- UTC</span>
+          </div>
+        </div>
+
+        <!-- Hero Temperature & Condition Row -->
+        <div class="weather-hero">
+          <div class="temperature-block">
+            <div class="temp-reading-wrap">
+              <span class="temp-value" id="weather-temp">24&deg;</span>
+              <span class="temp-unit">CELSIUS</span>
+            </div>
+          </div>
+
+          <div class="condition-block">
+            <div class="weather-icon-frame" id="weather-icon" aria-hidden="true">
+              <!-- Minimalist black-and-white SVG injected dynamically by app.js -->
+            </div>
+            <div class="condition-text-group">
+              <span class="meta-label">CONDITION</span>
+              <p class="condition-title" id="weather-description">CLEAR SKY</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modular Tabular Data Grid (1px crisp separators) -->
+        <div class="metrics-grid" role="table" aria-label="Detailed Weather Metrics">
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">FEELS LIKE</span>
+            <span class="metric-value" id="metric-feels-like" role="cell">--&deg;C</span>
+          </div>
+
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">HUMIDITY</span>
+            <span class="metric-value" id="metric-humidity" role="cell">--%</span>
+          </div>
+
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">WIND SPEED</span>
+            <span class="metric-value" id="metric-wind" role="cell">-- m/s</span>
+          </div>
+
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">PRESSURE</span>
+            <span class="metric-value" id="metric-pressure" role="cell">-- hPa</span>
+          </div>
+
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">VISIBILITY</span>
+            <span class="metric-value" id="metric-visibility" role="cell">-- km</span>
+          </div>
+
+          <div class="metric-cell" role="row">
+            <span class="metric-label" role="rowheader">MIN / MAX</span>
+            <span class="metric-value" id="metric-range" role="cell">--&deg; / --&deg;</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         EDITORIAL FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-text">
+          TXON Full Stack Internship &bull; Week 04 &bull; Task 04 &bull; Live on Render / Vercel
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

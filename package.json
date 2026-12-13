@@ -1,0 +1,29 @@
+{
+  "name": "txon_task-04",
+  "version": "1.0.0",
+  "description": "TXON Full Stack Development Internship (Level-01, Task 04) — Public API Weather Search & Express App with a Swiss Minimalist Editorial UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "txon",
+    "weather-app",
+    "expressjs",
+    "openweathermap",
+    "fullstack"
+  ],
+  "author": "TXON Intern",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0"
+  }
+}
