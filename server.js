@@ -27,7 +27,15 @@ app.set('trust proxy', 1);
 // ---------------------------------------------------------------------------
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html')) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      }
+    },
+  })
+);
 
 // Rate limiting on API routes to protect the upstream OpenWeatherMap quota
 const apiLimiter = rateLimit({
@@ -137,6 +145,7 @@ app.get('/api/weather', async (req, res) => {
 // SPA / Index Fallback Route
 // ---------------------------------------------------------------------------
 app.get('*', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
