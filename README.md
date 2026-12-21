@@ -1,6 +1,6 @@
 ![TXON_task-04 — Weather Info Viewer Banner](./assets/banner.jpg)
 
-# TXON_task-04 — Weather Info Viewer
+# TXON_task-04 - Weather Info Viewer
 
 Full-Stack Weather Search Web Application built for the **TXON Full Stack Development Internship (Level-01, Task 04: Public API Weather Search & Express App)**.
 
